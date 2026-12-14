@@ -6,7 +6,8 @@ function Navigation() {
         <>
             <nav>
                 <ul>
-                    <li><NavLink to="/">Homepage</NavLink></li>
+                    <li><NavLink to="/">Home</NavLink></li>
+                    <li><NavLink to="/favorieten">favorieten</NavLink></li>
                 </ul>
             </nav>
         </>
