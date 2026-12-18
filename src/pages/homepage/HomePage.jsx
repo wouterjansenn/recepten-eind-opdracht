@@ -1,12 +1,12 @@
 import React from "react";
-import SearchFunction from "../../componets/SearchFunction.jsx";
+import GetDataBySearch from "../../componets/GetDataBySearch.jsx";
 
 function HomePage(){
     return(
     <>
         <div>
             <h1>Homepage</h1>
-            <SearchFunction/>
+            <GetDataBySearch/>
         </div>
     </>
     )

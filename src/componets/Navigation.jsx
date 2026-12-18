@@ -3,7 +3,7 @@ import {NavLink} from 'react-router-dom'
 import logo from '../assets/Logo-recepten.png'
 import './Navigation.css'
 
-function Navigation() {
+function Navigation({onSearch}) {
     return (
         <>
             <header className="outer-container header-color">
@@ -24,6 +24,7 @@ function Navigation() {
                         />
                         <button className="search-button" type="submit">zoeken</button>
                         </div>
+
                     </nav>
                 </div>
             </header>
