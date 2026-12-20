@@ -2,6 +2,7 @@ import React from "react";
 import {NavLink} from 'react-router-dom'
 import logo from '../assets/Logo-recepten.png'
 import './Navigation.css'
+import SearchInputField from "./SearchInputField.jsx";
 
 function Navigation({onSearch}) {
     return (
@@ -23,8 +24,9 @@ function Navigation({onSearch}) {
                         placeholder="Wat wil je eten?"
                         />
                         <button className="search-button" type="submit">zoeken</button>
-                        </div>
 
+                        </div>
+                        <SearchInputField onSearch={onSearch}/>
                     </nav>
                 </div>
             </header>

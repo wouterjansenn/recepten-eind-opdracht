@@ -1,12 +1,12 @@
 import React from "react";
-import GetDataBySearch from "../../componets/GetDataBySearch.jsx";
+import RecipeTile from "../../componets/RecipeTile.jsx";
 
-function HomePage(){
+function HomePage({recipes}){
     return(
     <>
         <div>
             <h1>Homepage</h1>
-            <GetDataBySearch/>
+            <RecipeTile recipes={recipes}/>
         </div>
     </>
     )
