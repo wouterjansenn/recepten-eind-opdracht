@@ -1,2 +1,8 @@
+.image-container{
+    width: 100px
+}
 
+.image-container img{
+    width: 100%
+}
 

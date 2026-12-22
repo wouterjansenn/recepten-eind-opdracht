@@ -4,7 +4,7 @@ import logo from '../assets/Logo-recepten.png'
 import './Navigation.css'
 import SearchInputField from "./SearchInputField.jsx";
 
-function Navigation({onSearch}) {
+function Navigation({onSearch, loading}) {
     return (
         <>
             <header className="outer-container header-color">
@@ -20,13 +20,8 @@ function Navigation({onSearch}) {
                                          to="/favorieten">favorieten</NavLink></li>
                         </ul>
                         <div className="search-field">
-                        <input type="text"
-                        placeholder="Wat wil je eten?"
-                        />
-                        <button className="search-button" type="submit">zoeken</button>
-
+                            <SearchInputField onSearch={onSearch} loading={loading} className="search-button"/>
                         </div>
-                        <SearchInputField onSearch={onSearch}/>
                     </nav>
                 </div>
             </header>

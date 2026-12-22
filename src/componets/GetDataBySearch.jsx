@@ -8,6 +8,7 @@ async function GetDataBySearch(search) {
             {
                 params: {
                     query: search,
+                    addRecipeInformation: true,
                     apiKey: "4c699abd50514374b19bf61ab415ff18"
                 }
             }

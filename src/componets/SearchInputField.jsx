@@ -1,23 +1,30 @@
 import React from 'react'
 import {useForm} from "react-hook-form";
+import './SearchInputField.css'
+import {useNavigate} from "react-router-dom";
 
-function SearchInputField({onSearch}){
+function SearchInputField({onSearch, className, loading}) {
     const {register, handleSubmit} = useForm()
-    function handleSearch(data){
+    const navigate = useNavigate()
+
+    function handleSearch(data) {
         onSearch(data.search)
     }
+
     return (
         <>
             <form onSubmit={handleSubmit(handleSearch)}>
                 <label htmlFor="search">
                     search
-                    <input
-                        type="text"
-                        placeholder="wat wil je eten?"
-                        {...register("search")}
-                    />
                 </label>
-                <button type="submit">Zoeken</button>
+                <input
+                    type="text"
+                    placeholder="wat wil je eten?"
+                    {...register("search")}
+                />
+                <button type="submit" disabled={loading === true} className={className}
+                        onClick={() => navigate("/")}>Zoeken
+                </button>
             </form>
         </>
     )

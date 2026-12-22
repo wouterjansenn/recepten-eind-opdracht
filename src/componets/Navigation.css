@@ -24,36 +24,36 @@ nav{
     justify-content: flex-start;
     }
 
-.search-field{
-    display: flex;
-    flex-direction: row;
-    flex-basis: 400px;
-    width: 100%;
-    align-items: center;
-    position: relative;
-}
+/*.search-field{*/
+/*    display: flex;*/
+/*    flex-direction: row;*/
+/*    flex-basis: 400px;*/
+/*    width: 100%;*/
+/*    align-items: center;*/
+/*    position: relative;*/
+/*}*/
 
-.search-field input{
-    flex-basis: 400px;
-    border-radius: 50px;
-    border: none;
-    height: 45px;
-    padding-left: 20px;
-}
+/*.search-field input{*/
+/*    flex-basis: 400px;*/
+/*    border-radius: 50px;*/
+/*    border: none;*/
+/*    height: 45px;*/
+/*    padding-left: 20px;*/
+/*}*/
 
-.search-button{
-    border-radius: 50px;
-    padding: 20px;
-    border: none;
-    background-color: var(--color-tertiary);
-    color: #FFFFFF;
-    height: 35px;
-    display: flex;
-    align-items: center;
-    position: absolute;
-    right: 3px;
-    justify-content: center;
-}
+/*.search-button{*/
+/*    border-radius: 50px;*/
+/*    padding: 20px;*/
+/*    border: none;*/
+/*    background-color: var(--color-tertiary);*/
+/*    color: #FFFFFF;*/
+/*    height: 35px;*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    position: absolute;*/
+/*    right: 3px;*/
+/*    justify-content: center;*/
+/*}*/
 
 .navigation-container nav{
     display: flex;
