@@ -5,8 +5,9 @@
 }
 
 :root {
+    --color-primary: #F7F5EF;
     --color-secondary: #DDE5D5;
-    --color-tertiary: #D98B62
+    --color-tertiary: #D98B62;
 }
 
 .outer-container{
@@ -20,9 +21,15 @@
     flex-direction: column;
     flex-basis: 1400px;
     align-items: center;
+    padding: 0 20px;
 
 }
 
 .error-message{
     color: red;
+}
+
+main{
+    min-height: 100vh;
+    background-color: var(--color-primary);
 }
