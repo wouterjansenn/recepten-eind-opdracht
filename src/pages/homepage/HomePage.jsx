@@ -1,13 +1,15 @@
 import React from "react";
-import SearchFunction from "../../componets/SearchFunction.jsx";
+import RecipeTile from "../../componets/RecipeTile.jsx";
 
-function HomePage(){
+function HomePage({recipes, error}){
     return(
     <>
+        {error ? <p className="error-message">er is iets misgegaan, probeer het later opnieuw.</p> :
         <div>
             <h1>Homepage</h1>
-            <SearchFunction/>
+            <RecipeTile recipes={recipes}/>
         </div>
+        }
     </>
     )
 }
