@@ -4,7 +4,7 @@ import './SearchInputField.css'
 import {useNavigate} from "react-router-dom";
 
 function SearchInputField({onSearch, className, loading}) {
-    const {register, handleSubmit} = useForm()
+    const {register, handleSubmit, formState: {errors}} = useForm()
     const navigate = useNavigate()
 
     function handleSearch(data) {
@@ -20,9 +20,17 @@ function SearchInputField({onSearch, className, loading}) {
                 <input
                     type="text"
                     placeholder="wat wil je eten?"
-                    {...register("search")}
+                    {...register("search",
+                        {
+                            pattern: {
+                                value: /^[a-zA-Z0-9\s]+$/,
+                                message: 'speciale tekens zoals * & % zijn niet toegestaan'
+                            }
+                        })}
                 />
-                <button type="submit" disabled={loading === true} className={className}
+                {errors.search && <p className="error-message">{errors.search.message}</p>}
+
+                <button type="submit" disabled={loading} className={className}
                         onClick={() => navigate("/")}>Zoeken
                 </button>
             </form>

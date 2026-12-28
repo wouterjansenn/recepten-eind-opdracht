@@ -1,23 +1,23 @@
-import './GetDataBySearch.css'
 import axios from "axios";
+import.meta.env
 
 
-async function GetDataBySearch(search) {
+async function getDataBySearch(search) {
     try {
         const response = await axios.get('https://api.spoonacular.com/recipes/complexSearch',
             {
                 params: {
                     query: search,
                     addRecipeInformation: true,
-                    apiKey: "4c699abd50514374b19bf61ab415ff18"
+                    apiKey: import.meta.env.VITE_API_KEY
                 }
             }
         )
         return response.data.results
     } catch (e) {
-        console.error(e)
+        throw e
     }
 }
 
 
-export default GetDataBySearch
+export default getDataBySearch

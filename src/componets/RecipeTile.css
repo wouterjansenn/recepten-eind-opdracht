@@ -6,6 +6,7 @@
     width: 100%
 }
 
+
 .recipe-article{
     box-shadow: -6px 6px 30px rgba(0, 0, 0, 0.30);
 }
@@ -13,3 +14,4 @@
 .recipe-article h4,p{
     padding: 10px;
 }
+
