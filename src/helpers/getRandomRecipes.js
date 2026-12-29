@@ -1,5 +1,4 @@
 import axios from "axios";
-
 import.meta.env
 
 async function GetRandomRecipes() {
@@ -8,7 +7,7 @@ async function GetRandomRecipes() {
             {
                 params: {
                     apiKey: import.meta.env.VITE_API_KEY,
-                    number: 10
+                    number: 10,
                 }
             }
         )

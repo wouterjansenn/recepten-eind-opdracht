@@ -20,7 +20,7 @@ function Navigation({onSearch, loading}) {
                                          to="/favorieten">favorieten</NavLink></li>
                         </ul>
                         <div className="search-field">
-                            <SearchInputField onSearch={onSearch} loading={loading} className="search-button"/>
+                            <SearchInputField onSearch={onSearch} loading={loading}/>
                         </div>
                     </nav>
                 </div>

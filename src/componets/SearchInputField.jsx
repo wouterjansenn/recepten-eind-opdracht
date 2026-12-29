@@ -2,8 +2,9 @@ import React from 'react'
 import {useForm} from "react-hook-form";
 import './SearchInputField.css'
 import {useNavigate} from "react-router-dom";
+import Button from "./Button.jsx";
 
-function SearchInputField({onSearch, className, loading}) {
+function SearchInputField({onSearch, loading}) {
     const {register, handleSubmit, formState: {errors}} = useForm()
     const navigate = useNavigate()
 
@@ -29,10 +30,9 @@ function SearchInputField({onSearch, className, loading}) {
                         })}
                 />
                 {errors.search && <p className="error-message">{errors.search.message}</p>}
+                <Button type={"submit"} buttonText={"Zoeken"} disabled={loading} className={"search-button"} onClickFunction={() => {navigate("/")}}/>
 
-                <button type="submit" disabled={loading} className={className}
-                        onClick={() => navigate("/")}>Zoeken
-                </button>
+
             </form>
         </>
     )

@@ -14,6 +14,19 @@ function App() {
     const [loading, toggleLoading] = useState(false)
     const [error, toggleError] = useState(false)
     const [searched, toggleSearched] = useState(false)
+    const [filters, setFilters] = useState({
+        diet: "",
+        intolerances: "",
+        type: ""
+    })
+    console.log(filters)
+    function handleFilters(filterName, value){
+        setFilters({
+            ...filters,
+            [filterName]: value
+        })
+    }
+
     useEffect(() => {
         async function fetchRecipes() {
             try {
@@ -32,7 +45,10 @@ function App() {
             toggleError(false)
             toggleLoading(true)
             toggleSearched(true)
-            const data = await getDataBySearch(search)
+            const data = await getDataBySearch(search,
+                filters.diet,
+                filters.intolerances,
+                filters.type)
             getRecipes(data)
             console.log(data)
         } catch (e) {
@@ -48,7 +64,7 @@ function App() {
             <Navigation onSearch={handleSearch} loading={loading}/>
             <Routes>
                 <Route path="/"
-                       element={<HomePage recipes={recipes} error={error} loading={loading} searched={searched}/>}/>
+                       element={<HomePage recipes={recipes} error={error} loading={loading} searched={searched} onFilterChange={handleFilters}/>}/>
                 <Route path="/favorieten" element={<FavouritesPage/>}/>
                 <Route path="*" element={<NotFoundPage/>}/>
             </Routes>
