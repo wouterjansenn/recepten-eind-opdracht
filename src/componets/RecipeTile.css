@@ -9,6 +9,9 @@
 
 .recipe-article{
     box-shadow: -6px 6px 30px rgba(0, 0, 0, 0.30);
+    display: flex;
+    width: 300px;
+    flex-direction: column;
 }
 
 .recipe-article h4,p{

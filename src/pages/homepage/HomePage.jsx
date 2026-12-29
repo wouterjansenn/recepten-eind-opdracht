@@ -2,18 +2,26 @@ import React from "react";
 import RecipeTile from "../../componets/RecipeTile.jsx";
 import './HomePage.css'
 
-
 function HomePage({recipes, error, loading, searched}) {
     return (
         <>
-            {error ? <p className="error-message">er is iets misgegaan, probeer het later opnieuw.</p>
-                : loading ? <p>De gegevens worden opgehaald</p>
-                    : searched && recipes.length === 0  ? <p>Uw zoekterm heeft geen resultaten opgeleverd.</p>
-                    : <main>
-                        <h1>Homepage</h1>
-                        <RecipeTile recipes={recipes}/>
-                    </main>
-            }
+            <main className="inner-container">
+                <article className="homePage-banner">
+                    <div className="content-wrapper">
+                        <h3>Wat eten we vandaag?</h3>
+                        <p>Ontdek heerlijke recepten voor iedere gelegenheid.</p>
+                    </div>
+                </article>
+                {error ? <p className="error-message">Er is iets misgegaan, probeer het later opnieuw.</p>
+                    : loading ? <p>De gegevens worden opgehaald</p>
+                        : searched && recipes.length === 0 ? <p>Uw zoekterm heeft geen resultaten opgeleverd.</p>
+                            : <>
+                            <div className='recipe-wrapper'>
+                            <RecipeTile recipes={recipes}/>
+                            </div>
+                            </>
+                }
+            </main>
         </>
     )
 }
