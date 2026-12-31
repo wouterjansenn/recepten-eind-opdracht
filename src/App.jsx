@@ -54,7 +54,7 @@ function App() {
             }
         }
 
-        fetchRecipes()
+        void fetchRecipes()
     }, []);
 
     async function handleSearch(search) {
