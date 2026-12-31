@@ -8,6 +8,7 @@ import {useEffect, useState} from "react";
 import getDataBySearch from "./helpers/getDataBySearch.js";
 import React from "react";
 import getRandomRecipes from "./helpers/getRandomRecipes.js";
+import FullRecipePage from "./pages/FullRecipePage/FullRecipePage.jsx";
 
 function App() {
     const [recipes, getRecipes] = useState([])
@@ -83,6 +84,7 @@ function App() {
                        element={<HomePage recipes={recipes} error={error} loading={loading} searched={searched}
                                           onFilterChange={handleFilters} resetFilters={resetFilters} onFilter={handleSearch}/>}/>
                 <Route path="/favorieten" element={<FavouritesPage/>}/>
+                <Route path="/recept/:id" element={<FullRecipePage/>}/>
                 <Route path="*" element={<NotFoundPage/>}/>
             </Routes>
         </>
