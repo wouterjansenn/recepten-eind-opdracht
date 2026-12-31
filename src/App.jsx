@@ -20,23 +20,39 @@ function App() {
         type: ""
     })
     console.log(filters)
-    function handleFilters(filterName, value){
+
+    function handleFilters(filterName, value) {
         setFilters({
             ...filters,
             [filterName]: value
         })
     }
 
+    function resetFilters() {
+        setFilters({
+            "diet": "",
+            "intolerances": "",
+            "type": ""
+        })
+
+    }
+
     useEffect(() => {
         async function fetchRecipes() {
             try {
+                toggleError(false)
+                toggleLoading(true)
                 const data = await getRandomRecipes()
                 getRecipes(data)
             } catch (e) {
                 console.error(e)
                 toggleError(true)
             }
+            finally {
+                toggleLoading(false)
+            }
         }
+
         fetchRecipes()
     }, []);
 
@@ -64,7 +80,8 @@ function App() {
             <Navigation onSearch={handleSearch} loading={loading}/>
             <Routes>
                 <Route path="/"
-                       element={<HomePage recipes={recipes} error={error} loading={loading} searched={searched} onFilterChange={handleFilters}/>}/>
+                       element={<HomePage recipes={recipes} error={error} loading={loading} searched={searched}
+                                          onFilterChange={handleFilters} resetFilters={resetFilters} onFilter={handleSearch}/>}/>
                 <Route path="/favorieten" element={<FavouritesPage/>}/>
                 <Route path="*" element={<NotFoundPage/>}/>
             </Routes>

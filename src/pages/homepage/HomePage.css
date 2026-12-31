@@ -25,3 +25,11 @@
     gap: 10px;
     margin-top: 24px;
 }
+
+.filter-buttons-box{
+    display: flex;
+    flex-direction: row;
+    width: 900px;
+    align-items: center;
+
+}
